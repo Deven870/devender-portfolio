@@ -71,15 +71,6 @@ export const projects = [
     stack: ['Python', 'Jupyter Notebook', 'Matplotlib', 'Pandas', 'TensorFlow'],
     url: 'https://github.com/Deven870/stock-prediction-dashboard',
   },
-  {
-    number: '05',
-    category: 'PREDICTIVE ANALYTICS',
-    title: 'Employee Salary Prediction',
-    description:
-      'A regression workflow for exploring salary estimates from structured employee data, including preprocessing and model evaluation.',
-    stack: ['Python', 'scikit-learn', 'Jupyter', 'Pandas', 'NumPy'],
-    url: 'https://github.com/Deven870/Employee-salary-prediction',
-  },
 ]
 
 export const skillGroups = [

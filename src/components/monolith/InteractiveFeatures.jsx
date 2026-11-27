@@ -117,6 +117,16 @@ async function requestGitHubJson(url, signal) {
   return response.json()
 }
 
+const excludedRepositoryNames = new Set([
+  'gaps',
+  'employee-salary-prediction',
+])
+
+function isPortfolioRepository(repo) {
+  const normalizedName = repo.name.trim().toLowerCase().replace(/[\s_]+/g, '-')
+  return !repo.fork && !excludedRepositoryNames.has(normalizedName)
+}
+
 function getGitHubErrorMessage(error) {
   if (error.rateLimited) {
     return 'GitHub’s public API rate limit has been reached. Use the profile link to browse repositories.'
@@ -165,7 +175,7 @@ export function GitHubPanel() {
       .then(data => {
         if (!active) return
         const recentRepos = data
-          .filter(repo => !repo.fork)
+          .filter(isPortfolioRepository)
           .sort(
             (left, right) =>
               new Date(right.updated_at).getTime() -

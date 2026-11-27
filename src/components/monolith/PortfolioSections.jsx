@@ -113,7 +113,9 @@ export function About() {
               AI/ML, with hands-on experience building backend services, web
               applications, and machine-learning workflows. I enjoy turning
               complex requirements into maintainable software—from API design
-              and data layers to model integration and deployment.
+              and data layers to model integration and deployment. My hands-on
+              toolkit includes .NET/C#, React, Node.js, and TypeScript alongside
+              AI/ML.
             </p>
             <div className="about-focus">
               <div>

@@ -6,6 +6,7 @@ const navigation = [
   ['EXPERIENCE', 'experience'],
   ['PROJECTS', 'projects'],
   ['STACK', 'skills'],
+  ['RESEARCH', 'research'],
   ['CONTACT', 'contact'],
 ]
 
@@ -51,6 +52,42 @@ export function ScrollProgress() {
   )
 }
 
+export function BackToTop() {
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const updateVisibility = () =>
+      setVisible(window.scrollY > window.innerHeight * 0.8)
+
+    updateVisibility()
+    window.addEventListener('scroll', updateVisibility, { passive: true })
+    return () => window.removeEventListener('scroll', updateVisibility)
+  }, [])
+
+  if (!visible) return null
+
+  const scrollToTop = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo(0, 0)
+      return
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return (
+    <button
+      className="back-to-top"
+      type="button"
+      onClick={scrollToTop}
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      ↑
+    </button>
+  )
+}
+
 export function SiteHeader({ theme, onToggleTheme, onOpenPalette }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -61,6 +98,15 @@ export function SiteHeader({ theme, onToggleTheme, onOpenPalette }) {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const onKeyDown = event => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
   useEffect(() => {

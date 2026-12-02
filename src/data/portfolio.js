@@ -10,11 +10,11 @@ export const profile = {
 export const experiences = [
   {
     period: 'APR 2026 — PRESENT',
-    role: 'AI/ML Intern',
-    company: 'Infovirgin Technology Solutions Pvt. Ltd.',
+    role: 'Developer / AI/ML Engineer',
+    company: 'IVPL · Infovirgin Technology Solutions Pvt. Ltd.',
     summary:
-      'Contributing to full-stack engineering and applied AI/ML workflows, including software features and intelligent application workflows.',
-    tags: ['Full-stack', 'Python', 'AI / ML'],
+      'Developing dashboards and chatbot solutions; fixing bugs and improving application reliability; supporting website visibility, performance, and latency improvements; and contributing to software implementation and applied AI/ML workflows.',
+    tags: ['Dashboards', 'Chatbots', 'Web Optimization', 'AI / ML'],
   },
   {
     period: 'AUG 2025 — FEB 2026',
@@ -37,58 +37,170 @@ export const experiences = [
 export const projects = [
   {
     number: '01',
-    category: 'COMPUTER VISION',
-    title: 'Women Safety Analysis and Intelligent Threat Protection',
+    category: 'TIME-SERIES FORECASTING',
+    title: 'Stock Price Prediction with LSTM',
     description:
-      'A real-time computer-vision prototype using OpenCV and MediaPipe for video analysis, with DeepFace-based facial analysis and automated distress-alert workflows.',
-    stack: ['Python', 'OpenCV', 'MediaPipe', 'DeepFace', 'NumPy'],
-    url: 'https://github.com/Deven870/women-safety',
+      'A forecasting workflow using historical market data, preprocessing and normalization, LSTM modeling, prediction visualization, and performance evaluation.',
+    stack: ['Python', 'TensorFlow', 'Keras', 'Pandas', 'NumPy'],
+    url: 'https://github.com/Deven870/strock-price-sentiment',
+    visualLabel: 'FORECASTING WORKFLOW',
+    visualSteps: ['HISTORICAL DATA', 'LSTM MODEL', 'EVALUATION'],
+    details: {
+      overview:
+        'Explore a time-series modeling workflow from historical market data through preprocessing, forecasting, and evaluation.',
+      highlights: [
+        'Prepare and normalize historical stock data.',
+        'Train an LSTM model for time-series forecasting.',
+        'Visualize predictions and evaluate model output.',
+      ],
+    },
   },
   {
     number: '02',
-    category: 'DEEP LEARNING',
-    title: 'Stock Price Prediction Using LSTM Neural Networks',
+    category: 'SAFETY PLATFORM',
+    title: 'SafeGuard — Women Safety Platform',
     description:
-      'A time-series forecasting workflow using historical stock data, preprocessing and normalization, LSTM modeling, and performance evaluation.',
-    stack: ['Python', 'TensorFlow', 'Keras', 'scikit-learn', 'Pandas'],
-    url: 'https://github.com/Deven870/strock-price-sentiment',
+      'A safety-focused platform for exploring crime hotspots, location-aware safe routes, and emergency SOS workflows.',
+    stack: ['Python', 'Flask', 'JavaScript', 'Leaflet', 'OpenStreetMap'],
+    url: 'https://github.com/Deven870/women-safety',
+    visualLabel: 'LOCATION-AWARE SAFETY',
+    visualSteps: ['AREA DATA', 'SAFETY MAP', 'ROUTE PLAN'],
+    details: {
+      overview:
+        'The repository describes a platform centered on location-aware safety information and emergency response workflows.',
+      highlights: [
+        'Interactive crime mapping and risk visualization.',
+        'Safe-route recommendations that account for area risk.',
+        'Emergency SOS and location-sharing workflows.',
+      ],
+    },
   },
   {
     number: '03',
-    category: 'APPLIED MACHINE LEARNING',
-    title: 'SmartDetect — Fraudulent Insurance Claim Detection',
-    description:
-      'A machine-learning project exploring insurance-claim records and classification approaches to support further review of suspicious claims.',
-    stack: ['Python', 'scikit-learn', 'Pandas', 'NumPy'],
-    url: 'https://github.com/Deven870/fraudlent-claim-detection',
-  },
-  {
-    number: '04',
     category: 'DATA VISUALIZATION',
-    title: 'Stock Price Prediction Dashboard',
+    title: 'Stock Prediction Dashboard',
     description:
       'A companion dashboard for exploring stock-forecasting outputs and model evaluation in a visual analytics workflow.',
     stack: ['Python', 'Jupyter Notebook', 'Matplotlib', 'Pandas', 'TensorFlow'],
     url: 'https://github.com/Deven870/stock-prediction-dashboard',
+    visualLabel: 'VISUAL ANALYTICS',
+    visualSteps: ['MODEL OUTPUT', 'CHARTS', 'ANALYSIS'],
+    details: {
+      overview:
+        'A visual companion to the stock forecasting work, focused on exploring model outputs and evaluation.',
+      highlights: [
+        'Present forecast outputs in a dashboard workflow.',
+        'Use charts to explore model behavior and evaluation.',
+      ],
+    },
+  },
+  {
+    number: '04',
+    category: 'COMPUTER VISION',
+    title: 'Driver Fatigue Detection',
+    description:
+      'A computer-vision project focused on real-time fatigue monitoring through eye-aspect-ratio signals, yawning cues, and steering-wheel angle analysis.',
+    stack: ['Python', 'Computer Vision'],
+    visualLabel: 'FATIGUE MONITORING',
+    visualSteps: ['VIDEO SIGNAL', 'FATIGUE CUES', 'MONITOR'],
+    details: {
+      overview:
+        'The project explores visual and steering-related signals as inputs to a real-time driver fatigue monitoring workflow.',
+      highlights: [
+        'Eye Aspect Ratio (EAR) cues.',
+        'Yawning detection.',
+        'Steering-wheel angle analysis.',
+      ],
+    },
+  },
+  {
+    number: '05',
+    category: 'APPLIED MACHINE LEARNING',
+    title: 'SmartDetect — Insurance Claim Fraud Detection',
+    description:
+      'A machine-learning project exploring insurance-claim records and classification approaches to support further review of suspicious claims.',
+    stack: ['Python', 'scikit-learn', 'Pandas', 'NumPy'],
+    url: 'https://github.com/Deven870/fraudlent-claim-detection',
+    visualLabel: 'CLAIM CLASSIFICATION',
+    visualSteps: ['CLAIM DATA', 'CLASSIFIER', 'REVIEW'],
+    details: {
+      overview:
+        'A classification-focused project that explores insurance-claim records to support review of potentially suspicious claims.',
+      highlights: [
+        'Prepare claim records for model workflows.',
+        'Explore classification approaches using scikit-learn.',
+      ],
+    },
   },
 ]
 
 export const skillGroups = [
   {
-    name: 'LANGUAGES',
+    name: 'PROGRAMMING',
     items: ['Python', 'JavaScript', 'TypeScript', 'SQL', 'Java', 'C#'],
   },
   {
-    name: 'BACKEND & WEB',
-    items: ['FastAPI', 'Django', 'Node.js', 'ASP.NET Core', 'REST APIs', 'React'],
+    name: 'FRONTEND',
+    items: ['React', 'Next.js', 'HTML', 'CSS', 'Tailwind CSS'],
+  },
+  {
+    name: 'BACKEND',
+    items: ['Node.js', 'Express.js', 'FastAPI', 'Django', 'ASP.NET Core', 'REST APIs'],
   },
   {
     name: 'AI / MACHINE LEARNING',
-    items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'Transformers', 'OpenCV', 'Pandas'],
+    items: [
+      'TensorFlow',
+      'PyTorch',
+      'scikit-learn',
+      'Pandas',
+      'NumPy',
+      'Transformers',
+      'OpenCV',
+      'Deep Learning',
+      'Time-Series Forecasting',
+    ],
   },
   {
-    name: 'PLATFORM & DATA',
-    items: ['Docker', 'AWS', 'MongoDB', 'SQL Server', 'Git', 'Linux'],
+    name: 'DATABASES',
+    items: ['SQL Server', 'MongoDB'],
+  },
+  {
+    name: 'TOOLS & PLATFORMS',
+    items: ['Git', 'GitHub', 'VS Code', 'Postman', 'Vercel', 'Docker', 'AWS', 'Linux'],
+  },
+]
+
+export const researchAreas = [
+  {
+    title: 'Graph Neural Networks for Stock Market Prediction',
+    description:
+      'Exploring how graph-based relationships could inform stock-market prediction workflows. This is an area of interest, not a publication or completed research claim.',
+    tag: 'EXPLORATION',
+  },
+  {
+    title: 'Financial AI',
+    description:
+      'Applying machine-learning ideas to financial data, forecasting, and analytical tooling.',
+    tag: 'DOMAIN',
+  },
+  {
+    title: 'Time-Series Forecasting',
+    description:
+      'Studying sequence models, historical data preparation, prediction visualization, and evaluation.',
+    tag: 'METHOD',
+  },
+  {
+    title: 'Data Science',
+    description:
+      'Working with data preparation, analysis, and visualization to make machine-learning workflows useful and interpretable.',
+    tag: 'PRACTICE',
+  },
+  {
+    title: 'Intelligent Analytics',
+    description:
+      'Building data-driven interfaces and workflows that make model outputs easier to explore.',
+    tag: 'SYSTEMS',
   },
 ]
 
@@ -162,6 +274,10 @@ export const certifications = [
     issuer: 'IBM SkillsBuild',
     issued: 'Jul 17, 2025',
   },
+  {
+    title: 'Rashtrapati Badge',
+    issuer: 'Scouts and Guides',
+  },
 ]
 
 export const commands = [
@@ -169,6 +285,7 @@ export const commands = [
   { label: 'Experience', hint: 'Career timeline', target: 'experience' },
   { label: 'Projects', hint: 'Selected work', target: 'projects' },
   { label: 'Skills', hint: 'Technical toolkit', target: 'skills' },
+  { label: 'Research', hint: 'Areas of technical exploration', target: 'research' },
   { label: 'Architecture', hint: 'Conceptual system layers', target: 'architecture' },
   { label: 'Certifications', hint: 'Education and credentials', target: 'education' },
   { label: 'Contact', hint: 'Get in touch', target: 'contact' },
@@ -180,6 +297,7 @@ export const terminalCommands = [
   'about',
   'experience',
   'skills',
+  'research',
   'projects',
   'github',
   'education',

@@ -5,6 +5,7 @@ import {
   experiences,
   profile,
   projects,
+  researchAreas,
   skillGroups,
 } from '../../data/portfolio'
 import {
@@ -20,22 +21,30 @@ export function Hero() {
         <div className="hero-grid">
           <div>
             <div className="eyebrow hero-kicker">
-              SOFTWARE ENGINEERING / AI SYSTEMS
+              DEVENDER / SOFTWARE ENGINEERING × AI / ML
             </div>
             <h1 id="hero-title">
-              I BUILD SYSTEMS.
+              BUILDING INTELLIGENT
               <br />
-              NOT JUST <span>SOFTWARE.</span>
+              SYSTEMS THAT SOLVE
+              <br />
+              <span>REAL-WORLD PROBLEMS.</span>
             </h1>
             <p className="hero-lede">
-              I build intelligent software systems, scalable backend
-              applications, and practical machine-learning workflows. My work
-              moves between full-stack engineering, artificial intelligence,
-              and machine learning.
+              I build intelligent applications, scalable web platforms, and
+              AI-powered solutions. My interests span full-stack engineering,
+              machine learning, financial analytics, and data-driven systems.
+            </p>
+            <p className="hero-role">
+              SOFTWARE ENGINEER <span aria-hidden="true">/</span> AI/ML ENGINEER
+              <span aria-hidden="true"> /</span> FULL-STACK DEVELOPER
             </p>
             <div className="hero-actions">
               <a className="button-primary" href="#projects">
-                EXPLORE SELECTED WORK <span aria-hidden="true">↘</span>
+                VIEW PROJECTS <span aria-hidden="true">↘</span>
+              </a>
+              <a className="button-secondary" href="#contact">
+                CONTACT ME <span aria-hidden="true">↗</span>
               </a>
               <a
                 className="button-secondary"
@@ -110,12 +119,12 @@ export function About() {
           <div>
             <p className="about-copy">
               I’m a Computer Science and Engineering professional focused on
-              AI/ML, with hands-on experience building backend services, web
-              applications, and machine-learning workflows. I enjoy turning
-              complex requirements into maintainable software—from API design
-              and data layers to model integration and deployment. My hands-on
-              toolkit includes .NET/C#, React, Node.js, and TypeScript alongside
-              AI/ML.
+              AI/ML, with hands-on experience building backend services,
+              dashboards, web applications, and machine-learning workflows. I
+              enjoy transforming complex problems into practical software:
+              understand the constraints, design the system, deliver a
+              maintainable solution, and improve it through feedback. My toolkit
+              spans .NET/C#, React, Node.js, TypeScript, and applied AI/ML.
             </p>
             <div className="about-focus">
               <div>
@@ -210,12 +219,40 @@ export function Projects() {
         <div className="project-grid" aria-live="polite">
           {visibleProjects.map(project => (
             <article className="project-card" key={project.number}>
+              <div
+                className={`project-visual project-visual-${project.number}`}
+                aria-hidden="true"
+              >
+                <div className="project-visual-heading">
+                  <span>{project.visualLabel}</span>
+                  <span>WORKFLOW SKETCH</span>
+                </div>
+                <div className="project-visual-flow">
+                  {project.visualSteps.map(step => (
+                    <span className="project-visual-node" key={step}>
+                      {step}
+                    </span>
+                  ))}
+                </div>
+                <span className="project-visual-index">{project.number}</span>
+              </div>
               <div className="project-top">
                 <span>CASE {project.number}</span>
                 <span>{project.category}</span>
               </div>
               <h3>{project.title}</h3>
               <p>{project.description}</p>
+              <details className="project-details">
+                <summary>
+                  EXPLORE PROJECT DETAILS <span aria-hidden="true">+</span>
+                </summary>
+                <p>{project.details.overview}</p>
+                <ul>
+                  {project.details.highlights.map(highlight => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              </details>
               <div className="project-footer">
                 <div className="project-tags" aria-label="Technology stack">
                   {project.stack.map(item => (
@@ -224,15 +261,21 @@ export function Projects() {
                     </span>
                   ))}
                 </div>
-                <a
-                  className="project-link"
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${project.title} source on GitHub`}
-                >
-                  SOURCE ↗
-                </a>
+                {project.url ? (
+                  <a
+                    className="project-link"
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${project.title} source on GitHub`}
+                  >
+                    SOURCE ↗
+                  </a>
+                ) : (
+                  <span className="project-link project-link-unavailable">
+                    NO PUBLIC REPOSITORY
+                  </span>
+                )}
               </div>
             </article>
           ))}
@@ -278,12 +321,37 @@ export function Skills() {
   )
 }
 
+export function Research() {
+  return (
+    <section className="section" id="research">
+      <div className="container">
+        <SectionHeading
+          index="05"
+          eyebrow="RESEARCH & INNOVATION"
+          title="Questions worth exploring."
+          description="Technical interests shaping the problems I study and the systems I want to build. These are areas of exploration, not claims of published or completed research."
+        />
+        <div className="research-grid">
+          {researchAreas.map((area, index) => (
+            <article className="research-card reveal" key={area.title}>
+              <span className="research-index">0{index + 1}</span>
+              <span className="research-tag">{area.tag}</span>
+              <h3>{area.title}</h3>
+              <p>{area.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function Architecture() {
   return (
     <section className="section" id="architecture">
       <div className="container">
         <SectionHeading
-          index="05"
+          index="06"
           eyebrow="ENGINEERING LAB"
           title="Think in systems."
           description="Explore conceptual application, service, data, AI/ML, and delivery layers. These are reference patterns—not claims about a specific project deployment."
@@ -299,7 +367,7 @@ export function OpenSource() {
     <section className="section" id="github">
       <div className="container">
         <SectionHeading
-          index="06"
+          index="07"
           eyebrow="OPEN SOURCE"
           title="Code in the open."
           description="Public profile and repository details are fetched from GitHub’s unauthenticated API. Contribution statistics are not included because they are not available through this public endpoint."
@@ -315,7 +383,7 @@ export function Education() {
     <section className="section" id="education">
       <div className="container">
         <SectionHeading
-          index="07"
+          index="08"
           eyebrow="FOUNDATIONS"
           title="Learning never ships finished."
           description="Formal education, technical certifications, and experiences beyond the screen."
@@ -349,7 +417,7 @@ export function Education() {
           ))}
         </div>
         <div className="sport-strip reveal">
-          <strong>Beyond engineering — national-level U-19 representation</strong>
+          <strong>National-level U-19 representation</strong>
           <span>BASKETBALL / BADMINTON</span>
         </div>
       </div>
@@ -431,7 +499,7 @@ export function Contact() {
       <div className="container">
         <div className="contact-grid">
           <div className="contact-copy reveal">
-            <span className="eyebrow">08 / CONTACT</span>
+            <span className="eyebrow">09 / CONTACT</span>
             <h2>Have a good problem? Let’s build.</h2>
             <p>
               For engineering opportunities, collaboration, or a thoughtful

@@ -7,6 +7,7 @@ import {
   experiences,
   profile,
   projects,
+  researchAreas,
   skillGroups,
   terminalCommands,
 } from '../../data/portfolio'
@@ -452,6 +453,9 @@ export function Terminal({ open, onClose }) {
         .join('\n'),
       skills: skillGroups
         .map(group => `${group.name}: ${group.items.join(' · ')}`)
+        .join('\n'),
+      research: researchAreas
+        .map(area => `${area.title} — ${area.tag}`)
         .join('\n'),
       projects: projects.map(project => project.title).join('\n'),
       github: `Opening ${profile.github}`,

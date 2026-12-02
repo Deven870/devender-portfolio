@@ -22,15 +22,23 @@ Responsive breakpoints and reduced-motion behavior are defined in
 | `↑` / `↓` in terminal | Browse command history |
 
 The terminal accepts only portfolio commands: `help`, `about`, `experience`,
-`skills`, `projects`, `github`, `education`, `certifications`, `contact`,
-`date`, and `clear`. It never executes shell or operating-system commands.
+`skills`, `research`, `projects`, `github`, `education`, `certifications`,
+`contact`, `date`, and `clear`. It never executes shell or operating-system
+commands.
 
 ## Editing portfolio content
 
 Update the centralized content in `src/data/portfolio.js`. Keep role dates,
 credentials, project claims, and achievements aligned with verified source
-material. Project cards link to repositories; no unverified live demos or
-project architecture diagrams are shown.
+material. Project cards link to public repositories where available; no
+unverified live demos or project-specific architecture diagrams are shown.
+Expandable project details
+and workflow visuals summarize the available project descriptions; they are
+not screenshots or performance claims. The driver-fatigue entry has no public
+repository link because one was not provided.
+
+The research section lists technical interests, not completed research or
+publications.
 
 The architecture explorer presents conceptual reference patterns, not claims
 about a named project’s production deployment.
@@ -58,5 +66,4 @@ npm run dev
 npm run build
 ```
 
-This branch is `monolith-2.0`. Review changes before committing; do not deploy
-without approval.
+Review changes before committing; do not deploy without approval.

@@ -8,6 +8,7 @@ import {
   Hero,
   OpenSource,
   Projects,
+  Research,
   SiteFooter,
   Skills,
 } from './components/monolith/PortfolioSections'
@@ -15,7 +16,11 @@ import {
   CommandPalette,
   Terminal,
 } from './components/monolith/InteractiveFeatures'
-import { ScrollProgress, SiteHeader } from './components/monolith/SiteChrome'
+import {
+  BackToTop,
+  ScrollProgress,
+  SiteHeader,
+} from './components/monolith/SiteChrome'
 import './monolith.css'
 
 const themeStorageKey = 'monolith-2.0-theme'
@@ -95,6 +100,9 @@ function App() {
 
   return (
     <div className="monolith" id="top">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <ScrollProgress />
       <SiteHeader
         theme={theme}
@@ -103,18 +111,20 @@ function App() {
         }
         onOpenPalette={() => setPaletteOpen(true)}
       />
-      <main>
+      <main id="main-content">
         <Hero />
         <About />
         <Experience />
         <Projects />
         <Skills />
+        <Research />
         <Architecture />
         <OpenSource />
         <Education />
         <Contact />
       </main>
       <SiteFooter onOpenTerminal={() => setTerminalOpen(true)} />
+      <BackToTop />
       <button
         className="command-hint"
         type="button"

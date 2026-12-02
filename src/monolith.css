@@ -188,14 +188,16 @@ button {
   z-index:1
 }
 .hero-kicker {
-  margin-bottom:26px
+  margin-bottom:26px;
+  animation:hero-enter .7s .08s both
 }
 .hero h1 {
   max-width:850px;
   margin:0;
   font:800 clamp(58px,8vw,112px)/.94 Manrope,sans-serif;
   letter-spacing:-.085em;
-  text-transform:uppercase
+  text-transform:uppercase;
+  animation:hero-enter .8s .18s both
 }
 .hero h1 span {
   color:var(--accent)
@@ -205,11 +207,13 @@ button {
   margin:34px 0 0;
   color:var(--muted);
   font-size:clamp(16px,1.55vw,19px);
-  line-height:1.75
+  line-height:1.75;
+  animation:hero-enter .7s .32s both
 }
 .hero-side {
   padding:0 0 8px 26px;
-  border-left:1px solid var(--line)
+  border-left:1px solid var(--line);
+  animation:hero-enter .7s .3s both
 }
 .hero-side-label {
   color:var(--soft);
@@ -233,13 +237,15 @@ button {
   height:7px;
   border-radius:50%;
   background:#83b89b;
-  box-shadow:0 0 0 4px rgba(131,184,155,.12)
+  box-shadow:0 0 0 4px rgba(131,184,155,.12);
+  animation:status-pulse 2.2s ease-out infinite
 }
 .hero-actions {
   display:flex;
   flex-wrap:wrap;
   gap:12px;
-  margin-top:38px
+  margin-top:38px;
+  animation:hero-enter .7s .44s both
 }
 .button-primary,.button-secondary {
   min-height:48px;
@@ -278,6 +284,7 @@ button {
   border-top:1px solid var(--line);
   color:var(--soft);
   font:10px 'DM Mono',monospace;
+  animation:hero-enter .7s .55s both;
   text-transform:uppercase;
   letter-spacing:.1em
 }
@@ -431,7 +438,14 @@ button {
   flex-direction:column;
   background:var(--panel);
   border:1px solid var(--line);
-  transition:border-color .2s,transform .25s
+  transition:border-color .2s,transform .25s;
+  animation:card-enter .55s both
+}
+.project-card:nth-child(2n) {
+  animation-delay:.08s
+}
+.project-card:nth-child(3n) {
+  animation-delay:.16s
 }
 .project-card:hover {
   border-color:var(--accent);
@@ -516,7 +530,13 @@ button {
   background:var(--panel);
   border:1px solid var(--line);
   color:var(--text);
-  font:11px 'DM Mono',monospace
+  font:11px 'DM Mono',monospace;
+  transition:transform .2s,border-color .2s,color .2s
+}
+.skill-pill:hover {
+  transform:translateY(-3px);
+  border-color:var(--accent);
+  color:var(--accent)
 }
 .architecture {
   display:grid;
@@ -905,10 +925,38 @@ button {
   opacity:1;
   transform:translateY(0)
 }
+@keyframes hero-enter {
+  from {
+  opacity:0;
+  transform:translateY(20px)
+}
+  to {
+  opacity:1;
+  transform:translateY(0)
+}
+}
+@keyframes card-enter {
+  from {
+  opacity:0;
+  transform:translateY(14px)
+}
+  to {
+  opacity:1;
+  transform:translateY(0)
+}
+}
+@keyframes status-pulse {
+  0%,100% {
+  box-shadow:0 0 0 4px rgba(131,184,155,.12)
+}
+  50% {
+  box-shadow:0 0 0 7px rgba(131,184,155,0)
+}
+}
 @media(prefers-reduced-motion:reduce) {
   *,*:before,*:after {
   scroll-behavior:auto!important;
-  animation-duration:.01ms!important;
+  animation:none!important;
   transition-duration:.01ms!important
 }
 .reveal {
